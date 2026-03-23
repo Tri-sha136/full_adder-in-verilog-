@@ -1,0 +1,130 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1110-g18392a46)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\iverilog\lib\ivl\system.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\iverilog\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\iverilog\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\iverilog\lib\ivl\va_math.vpi";
+S_0000013159426e00 .scope module, "full_adder_tb" "full_adder_tb" 2 1;
+ .timescale 0 0;
+v0000013159433c00_0 .var "a", 0 0;
+v0000013159432da0_0 .var "b", 0 0;
+v0000013159433520_0 .var "cin", 0 0;
+v0000013159433980_0 .net "cout", 0 0, L_0000013159426700;  1 drivers
+v0000013159432f80_0 .net "s", 0 0, L_00000131594262a0;  1 drivers
+S_0000013159429680 .scope module, "fa" "full_adder_using_ha" 2 4, 3 5 0, S_0000013159426e00;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /INPUT 1 "c_in";
+    .port_info 3 /OUTPUT 1 "s_out";
+    .port_info 4 /OUTPUT 1 "c_out";
+L_0000013159426700 .functor OR 1, L_0000013159426540, L_0000013159426460, C4<0>, C4<0>;
+v00000131593e6c40_0 .net "a", 0 0, v0000013159433c00_0;  1 drivers
+v00000131594332a0_0 .net "b", 0 0, v0000013159432da0_0;  1 drivers
+v0000013159433340_0 .net "c0", 0 0, L_0000013159426540;  1 drivers
+v00000131594333e0_0 .net "c1", 0 0, L_0000013159426460;  1 drivers
+v0000013159432e40_0 .net "c_in", 0 0, v0000013159433520_0;  1 drivers
+v0000013159433020_0 .net "c_out", 0 0, L_0000013159426700;  alias, 1 drivers
+v0000013159432ee0_0 .net "s", 0 0, L_0000013159426770;  1 drivers
+v0000013159433480_0 .net "s_out", 0 0, L_00000131594262a0;  alias, 1 drivers
+S_0000013159438590 .scope module, "ha1" "half_adder" 3 7, 3 1 0, S_0000013159429680;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "c";
+L_0000013159426770 .functor XOR 1, v0000013159433c00_0, v0000013159432da0_0, C4<0>, C4<0>;
+L_0000013159426540 .functor AND 1, v0000013159433c00_0, v0000013159432da0_0, C4<1>, C4<1>;
+v00000131593e7480_0 .net "a", 0 0, v0000013159433c00_0;  alias, 1 drivers
+v0000013159434670_0 .net "b", 0 0, v0000013159432da0_0;  alias, 1 drivers
+v00000131593e72e0_0 .net "c", 0 0, L_0000013159426540;  alias, 1 drivers
+v000001315943a0d0_0 .net "s", 0 0, L_0000013159426770;  alias, 1 drivers
+S_0000013159438720 .scope module, "ha2" "half_adder" 3 8, 3 1 0, S_0000013159429680;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "a";
+    .port_info 1 /INPUT 1 "b";
+    .port_info 2 /OUTPUT 1 "s";
+    .port_info 3 /OUTPUT 1 "c";
+L_00000131594262a0 .functor XOR 1, L_0000013159426770, v0000013159433520_0, C4<0>, C4<0>;
+L_0000013159426460 .functor AND 1, L_0000013159426770, v0000013159433520_0, C4<1>, C4<1>;
+v0000013159429810_0 .net "a", 0 0, L_0000013159426770;  alias, 1 drivers
+v00000131594298b0_0 .net "b", 0 0, v0000013159433520_0;  alias, 1 drivers
+v00000131594388b0_0 .net "c", 0 0, L_0000013159426460;  alias, 1 drivers
+v0000013159438950_0 .net "s", 0 0, L_00000131594262a0;  alias, 1 drivers
+    .scope S_0000013159426e00;
+T_0 ;
+    %vpi_call 2 6 "$monitor", "at the time %d: a=%b,b=%b,cin=%b,s=%b,cout=%b", $time, v0000013159433c00_0, v0000013159432da0_0, v0000013159433520_0, v0000013159432f80_0, v0000013159433980_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433c00_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159432da0_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000013159433520_0, 0, 1;
+    %end;
+    .thread T_0;
+    .scope S_0000013159426e00;
+T_1 ;
+    %vpi_call 2 17 "$dumpfile", "full_adder_usinghalf.vcd" {0 0 0};
+    %vpi_call 2 18 "$dumpvars", 32'sb00000000000000000000000000000000, S_0000013159426e00 {0 0 0};
+    %delay 70, 0;
+    %vpi_call 2 19 "$finish" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "full_adder_tb.v";
+    "full_adder_usinghalf.v";
